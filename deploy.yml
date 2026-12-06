@@ -1,0 +1,46 @@
+ Pipeline CI/CD de NimbusCR
+# Cada push a la rama main valida el sitio y lo despliega a producción en Vercel.
+name: CI/CD NimbusCR
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:        # permite ejecutarlo manualmente desde la pestaña Actions
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  validar:
+    name: 1. Validar HTML
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validar sintaxis HTML
+        run: npx --yes html-validate@8 "*.html"
+
+  desplegar:
+    name: 2. Desplegar en Vercel
+    needs: validar            # solo despliega si la validación pasó
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar Vercel CLI
+        run: npm install --global vercel@latest
+      - name: Obtener configuración del proyecto
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Construir
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Desplegar a producción
+        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}

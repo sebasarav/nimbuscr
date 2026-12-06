@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rastreo de Envíos | NimbusCR Soluciones Logísticas</title>
+<meta name="description" content="Consulte el estado de su envío NimbusCR con su código de guía (demostración simulada).">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#principal">Saltar al contenido</a>
+<header><div class="contenedor nav">
+<a class="logo" href="index.html" aria-label="NimbusCR inicio">☁️ Nimbus<span>CR</span></a>
+<nav aria-label="Principal"><ul><li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="rastreo.html" aria-current="page">Rastreo</a></li><li><a href="contacto.html">Contacto / Cotización</a></li></ul></nav>
+</div></header>
+<main id="principal">
+
+<section class="hero"><div class="contenedor">
+<h1>Rastreo de envíos</h1>
+<p>Ingrese su código de guía para conocer la ubicación y el estado de su paquete.</p>
+</div></section>
+<section><div class="contenedor">
+<h2>Consultar envío</h2>
+<p class="ayuda">Demostración con datos simulados. Códigos de prueba: <strong>NCR-1001</strong>, <strong>NCR-1002</strong>, <strong>NCR-1003</strong>.</p>
+<form id="form-rastreo" class="mt">
+<div><label for="codigo">Código de guía</label>
+<input type="text" id="codigo" name="codigo" required placeholder="Ej.: NCR-1001" pattern="[A-Za-z]{3}-[0-9]{4}" autocomplete="off"></div>
+<div><button class="btn" type="submit">Rastrear</button></div>
+</form>
+<div id="resultado" class="mensaje" role="status" aria-live="polite"></div>
+</div></section>
+</main>
+<footer><div class="contenedor pie">
+<div><strong>NimbusCR Soluciones Logísticas S.A.</strong><br>San José, Costa Rica · Tel. +506 2200-0000 · info@nimbuscr.example</div>
+<div>© <span class="anio">2026</span> NimbusCR. Sitio académico – UNED 03102.</div>
+</div></footer>
+<script src="js/main.js" defer></script>
+</body>
+</html>
